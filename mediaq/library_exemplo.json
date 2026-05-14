@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "titulo": "Tempo Perdido",
+    "artista": "Legião Urbana",
+    "duracao": 300,
+    "rating": 5.0,
+    "data_adicao": "1986-07-01"
+  },
+  {
+    "id": 2,
+    "titulo": "Exagerado",
+    "artista": "Cazuza",
+    "duracao": 224,
+    "rating": 4.8,
+    "data_adicao": "1985-11-01"
+  },
+  {
+    "id": 3,
+    "titulo": "Meu Erro",
+    "artista": "Os Paralamas do Sucesso",
+    "duracao": 208,
+    "rating": 4.7,
+    "data_adicao": "1984-10-15"
+  },
+  {
+    "id": 4,
+    "titulo": "Malandragem",
+    "artista": "Cássia Eller",
+    "duracao": 250,
+    "rating": 4.9,
+    "data_adicao": "1994-05-12"
+  },
+  {
+    "id": 5,
+    "titulo": "Metamorfose Ambulante",
+    "artista": "Raul Seixas",
+    "duracao": 230,
+    "rating": 5.0,
+    "data_adicao": "1973-12-01"
+  },
+  {
+    "id": 6,
+    "titulo": "Epitáfio",
+    "artista": "Titãs",
+    "duracao": 176,
+    "rating": 4.8,
+    "data_adicao": "2001-12-15"
+  },
+  {
+    "id": 7,
+    "titulo": "Infinita Highway",
+    "artista": "Engenheiros do Hawaii",
+    "duracao": 371,
+    "rating": 4.6,
+    "data_adicao": "1987-08-20"
+  },
+  {
+    "id": 8,
+    "titulo": "Primeiros Erros",
+    "artista": "Capital Inicial",
+    "duracao": 303,
+    "rating": 4.7,
+    "data_adicao": "2000-05-05"
+  },
+  {
+    "id": 9,
+    "titulo": "Pro Dia Nascer Feliz",
+    "artista": "Barão Vermelho",
+    "duracao": 267,
+    "rating": 4.9,
+    "data_adicao": "1983-09-10"
+  },
+  {
+    "id": 10,
+    "titulo": "Por Onde Andei",
+    "artista": "Nando Reis",
+    "duracao": 255,
+    "rating": 4.8,
+    "data_adicao": "2004-03-22"
+  },
+  {
+    "id": 11,
+    "titulo": "Vamos Fugir",
+    "artista": "Skank",
+    "duracao": 238,
+    "rating": 4.7,
+    "data_adicao": "2004-10-01"
+  },
+  {
+    "id": 12,
+    "titulo": "Balada do Louco",
+    "artista": "Os Mutantes",
+    "duracao": 240,
+    "rating": 4.9,
+    "data_adicao": "1972-04-15"
+  }
+]
