@@ -1,1 +1,1 @@
-#avisa o python que esta pasta é um pacote (permite importar os outros arquivos)
+#avisa o python que a pasta é um pacote (permite importar os outros arquivos)

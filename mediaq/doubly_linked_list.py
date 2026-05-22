@@ -17,6 +17,7 @@ class DoublyLinkedList:
         if self.tail is None:         # Se vazia, é 1º e último
             self.head = new_node
             self.tail = new_node
+            self.cursor = new_node    # inicia ocmo primeiro no cursor
         else:                         # Entra no final
             new_node.prev = self.tail
             self.tail.next = new_node

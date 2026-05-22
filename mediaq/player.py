@@ -29,9 +29,9 @@ class MediaPlayer:
         for item in data:
             track = Track(
                 id=item["id"],
-                titulo=item["titulo"],
-                artista=item["artista"],
-                duracao=item["duracao"],
+                title=item["title"],
+                artist=item["artist"],
+                duration=item["duration"],
                 rating=item["rating"],
                 data_adicao=item["data_adicao"] 
             )
@@ -41,7 +41,7 @@ class MediaPlayer:
 
     def list_library(self, by="id"): #ordena e mostra as musicas do dicionario
         tracks = list(self.library.values())
-        tracks.sort(key=lambda t: getattr(t, by if by != "title" else "titulo"))
+        tracks.sort(key=lambda t: getattr(t, by if by != "title" else "title"))
         return tracks
 
 
@@ -51,7 +51,7 @@ class MediaPlayer:
         self.playlist = DoublyLinkedList()
         self.playlist_name = name
 
-    def playlist_add(self, track_id: int): #adiciona musica na playlist pelo id
+    def add_to_playlist(self, track_id: int): #adiciona musica na playlist pelo id
         if track_id not in self.library:
             raise ValueError(f"Faixa {track_id} não encontrada na biblioteca.")
         track = self.library[track_id]
@@ -77,11 +77,11 @@ class MediaPlayer:
 
 
     def _play_track(self, track: Track): #toca a musica e anota no historico
-        print(f'>>> Tocando: "{track.titulo}" — {track.artista} ({track.duracao_formatada()})')
+        print(f'>>> Tocando: "{track.title}" — {track.artist} ({track.duration_formatada()})')
         self.history.appendleft({
             "id": track.id,
-            "titulo": track.titulo,
-            "artista": track.artista,
+            "title": track.title,
+            "artist": track.artist,
             "timestamp": datetime.now().strftime("%H:%M:%S")
         })
 
@@ -90,16 +90,20 @@ class MediaPlayer:
         if track is None:
             raise ValueError("Playlist vazia ou cursor não definido.")
         self._play_track(track)
+        return track
 
-    def next_track(self): #pula pra proxima
+    def next(self): #pula pra proxima
         if self.up_next: #se tem musica na fila de reprodução, toca ela primeiro
             track = self.up_next.popleft()
             self._play_track(track)
+            return track
         else:
             moved = self.playlist.move_next()
             if not moved:
                 raise ValueError("Fim da playlist.")
-            self._play_track(self.playlist.current())
+            track = self.playlist.current()
+            self._play_track(track)
+            return track
 
     def prev_track(self): #volta a musica
         moved = self.playlist.move_prev()
@@ -152,7 +156,7 @@ class MediaPlayer:
 
 
 
-    def save(self, filepath: str): #guarda as informações do player pra salvar no arquivo
+    def save_state(self, filepath: str): #guarda as informações do player pra salvar no arquivo
         playlist_data = []
         cursor_pos = 0
         node = self.playlist.head
@@ -175,7 +179,7 @@ class MediaPlayer:
         with open(filepath, "w", encoding="utf-8") as f: #salva o arquivo
             json.dump(state, f, ensure_ascii=False, indent=2)
 
-    def load(self, filepath: str): #carrega do arquivo e recria o player
+    def load_state(self, filepath: str): #carrega do arquivo e recria o player
         with open(filepath, "r", encoding="utf-8") as f:
             state = json.load(f)
 
